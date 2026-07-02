@@ -6,8 +6,16 @@ export function AuthProvider(props) {
 
     const {children} = props;
 
+
+
+    
+
     const[ token, setToken] = useState(localStorage.getItem("token") || null);
     const[ rol, setRol] = useState(localStorage.getItem("rol") || null);
+
+
+
+
 
     const login = (nuevoToken, nuevoRol) => {
         localStorage.setItem("token", nuevoToken);

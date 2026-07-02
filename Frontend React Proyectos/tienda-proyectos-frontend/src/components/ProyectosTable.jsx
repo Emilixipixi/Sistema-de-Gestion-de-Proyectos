@@ -82,6 +82,12 @@ function ProyectosTable({ recargar }){
         setEditandoId(null);
     };
 
+
+
+
+
+
+
     const guardarEdicion = async (id) => {
         try {
             const response = await fetch(`${API_BASE_URL}/proyectos/${id}`, {
@@ -105,6 +111,11 @@ function ProyectosTable({ recargar }){
         }
     };
 
+
+
+
+
+    
     const eliminarProyecto = async (id) => {
         const confirmar = window.confirm('¿Seguro que deseas eliminar este proyecto?');
         if(!confirmar) return;
