@@ -25,6 +25,9 @@ public class Tarea {
     @Column(nullable = false, length = 200)
     private String descripcion;
 
+    @Column
+    private LocalDate fechaInicio;
+
     @Column(nullable = false)
     private LocalDate fechaLimite;
 
@@ -70,6 +73,14 @@ public class Tarea {
 
     public void setDescripcion(String descripcion) {
         this.descripcion = descripcion;
+    }
+
+    public LocalDate getFechaInicio() {
+        return fechaInicio;
+    }
+
+    public void setFechaInicio(LocalDate fechaInicio) {
+        this.fechaInicio = fechaInicio;
     }
 
     public LocalDate getFechaLimite() {
