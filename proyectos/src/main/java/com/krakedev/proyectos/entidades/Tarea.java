@@ -31,6 +31,9 @@ public class Tarea {
     @Column(nullable = false)
     private double costoEstimado;
 
+    @Column(nullable = false, length = 10)
+    private String prioridad;
+
     @ManyToOne
     @JoinColumn(name = "proyecto_id", nullable = false)
     private Proyecto proyecto;
@@ -83,6 +86,14 @@ public class Tarea {
 
     public void setCostoEstimado(double costoEstimado) {
         this.costoEstimado = costoEstimado;
+    }
+
+    public String getPrioridad() {
+        return prioridad;
+    }
+
+    public void setPrioridad(String prioridad) {
+        this.prioridad = prioridad;
     }
 
     public Proyecto getProyecto() {

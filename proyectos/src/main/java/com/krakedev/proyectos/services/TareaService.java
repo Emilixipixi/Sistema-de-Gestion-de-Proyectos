@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import com.krakedev.proyectos.entidades.Empleado;
 import com.krakedev.proyectos.entidades.Proyecto;
 import com.krakedev.proyectos.entidades.Tarea;
+import com.krakedev.proyectos.exceptions.PrioridadInvalidaException;
 import com.krakedev.proyectos.repositories.EmpleadoRepository;
 import com.krakedev.proyectos.repositories.ProyectoRepository;
 import com.krakedev.proyectos.repositories.TareaRepository;
@@ -27,6 +28,13 @@ public class TareaService {
     }
 
     public Tarea guardar(Tarea tarea) {
+
+        String prioridad = tarea.getPrioridad();
+
+        if (prioridad == null
+                || !(prioridad.equals("ALTA") || prioridad.equals("MEDIA") || prioridad.equals("BAJA"))) {
+            throw new PrioridadInvalidaException("Prioridad no válida");
+        }
 
         Proyecto proyecto = proyectoRepository.findById(tarea.getProyecto().getId())
                 .orElseThrow(() -> new RuntimeException("Proyecto no existe"));

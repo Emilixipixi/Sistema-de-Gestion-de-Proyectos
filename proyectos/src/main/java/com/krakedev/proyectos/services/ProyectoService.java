@@ -21,6 +21,10 @@ public class ProyectoService {
         return repository.save(proyecto);
     }
 
+    public Long contarProyectos() {
+        return repository.count();
+    }
+
     public List<Proyecto> listar() {
         return repository.findAll();
     }
